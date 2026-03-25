@@ -15,7 +15,7 @@ const app = Fastify({
 // ── Plugins ──────────────────────────────────────────────────────────────────
 
 app.register(cors, {
-  origin: env.CORS_ORIGIN === '*' ? true : env.CORS_ORIGIN.split(',').map(s => s.trim()),
+  origin: env.CORS_ORIGIN === '*' ? true : env.CORS_ORIGIN.split(',').map((s: string) => s.trim()),
   credentials: true,
 })
 
