@@ -3,6 +3,7 @@ import { authenticate } from '../middleware/auth'
 
 // Controllers
 import * as authCtrl from '../controllers/auth.controller'
+import * as googleAuthCtrl from '../controllers/google-auth.controller'
 import * as dailyLogsCtrl from '../controllers/daily-logs.controller'
 import * as workoutsCtrl from '../controllers/workouts.controller'
 import * as gymsCtrl from '../controllers/gyms.controller'
@@ -22,6 +23,7 @@ export async function registerRoutes(app: FastifyInstance) {
   // ── Auth (public) ──────────────────────────────────────────────
   app.post('/api/auth/register', authCtrl.register)
   app.post('/api/auth/login', authCtrl.login)
+  app.post('/api/auth/google', googleAuthCtrl.googleLogin)
 
   // ── Auth (protected) ───────────────────────────────────────────
   app.get('/api/auth/me', { preHandler: authenticate }, authCtrl.me)
